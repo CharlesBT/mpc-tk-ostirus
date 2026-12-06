@@ -131,7 +131,10 @@ int main(int argc, char** argv)
 {
     if (argc < 2 || argc > 4) return 64;
     const auto path = fs::absolute(argv[1]);
-    const auto root = path.parent_path();
+    const auto binaryFolder = path.parent_path();
+    const auto root = binaryFolder.filename() == "VST" ? binaryFolder.parent_path() : binaryFolder;
+    const auto parent = root.parent_path();
+    const auto transferRoot = parent.filename() == "VST2 Plugins" ? parent.parent_path() : root;
     TestPlugin plugin{openPlugin(path)};
     check(plugin.effect != nullptr, "VST entry point");
     check(plugin.effect && plugin.effect->uniqueID == MPC_FOURCC('O', 'T', 'S', 'n') &&
@@ -311,7 +314,7 @@ int main(int argc, char** argv)
     check(plugin.call(effString2Parameter, namePreview, 0, userLabel.data()) != 0, "patch name can be entered");
     plugin.set(destinationBank, 4, 1, 4);
     plugin.set(destinationSlot, 128, 1, 128);
-    const auto slot = userSlot(root, 4, 127);
+    const auto slot = userSlot(root / "ostirus" / "banks", 4, 127);
     const auto before = readFile(slot);
     plugin.set(confirmStore, 1, 0, 1);
     plugin.pump(20);
@@ -377,16 +380,31 @@ int main(int argc, char** argv)
         plugin.midi(0x80, note, 0);
         plugin.pump(12);
     };
+    const auto waitForRecall = [&](const auto& recalled) {
+        const auto limit = std::chrono::steady_clock::now() + 2s;
+        while (!recalled())
+        {
+            if (std::chrono::steady_clock::now() >= limit) return false;
+            plugin.pump(8);
+        }
+        return true;
+    };
     processLevel = 2;
     pressPad(24);
     check(plugin.call(effGetProgram) == 127, "pad 1 plays normally with the mode Off");
     plugin.set(padFavBank, 1, 0, 4);
     pressPad(24);
-    check(plugin.call(effGetProgram) == factoryFavorite && plugin.text(favoriteIndex).find(factoryFavoriteName) != std::string::npos &&
-          embeddedPatch(plugin.chunk()) == filtered, "pad 1 recalls the existing factory favorite and updates the cursor");
+    check(waitForRecall([&] {
+        return plugin.call(effGetProgram) == factoryFavorite &&
+               plugin.text(favoriteIndex).find(factoryFavoriteName) != std::string::npos &&
+               embeddedPatch(plugin.chunk()) == filtered;
+    }), "pad 1 recalls the existing factory favorite and updates the cursor");
     pressPad(25);
-    check(plugin.call(effGetProgram) == 127 && plugin.text(favoriteIndex).find("QA Snow") != std::string::npos &&
-          embeddedPatch(plugin.chunk()) == stored, "pad 2 recalls the existing USER favorite");
+    check(waitForRecall([&] {
+        return plugin.call(effGetProgram) == 127 &&
+               plugin.text(favoriteIndex).find("QA Snow") != std::string::npos &&
+               embeddedPatch(plugin.chunk()) == stored;
+    }), "pad 2 recalls the existing USER favorite");
     pressPad(26);
     check(embeddedPatch(plugin.chunk()) == stored, "empty pad 3 keeps the loaded USER patch");
     plugin.set(padFavBank, 2, 0, 4);
@@ -413,8 +431,8 @@ int main(int argc, char** argv)
     plugin.set(favoriteIndex, 2, 1, presetKeys);
     check(plugin.text(favoriteIndex) == "No favorite", "removed favorite is absent from the list");
 
-    const auto exportFolder = root / "OsTirusExport";
-    const auto importFolder = root / "OsTirusImport";
+    const auto exportFolder = transferRoot / "OsTirusExport";
+    const auto importFolder = transferRoot / "OsTirusImport";
     fs::create_directories(exportFolder);
     fs::create_directories(importFolder);
     plugin.set(exportPatch, 1, 0, 1);

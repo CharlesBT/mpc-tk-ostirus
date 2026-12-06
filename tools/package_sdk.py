@@ -39,9 +39,13 @@ shutil.copyfile(ROOT / "src/VENDORED.md", folder / "SOURCE-NOTICES.md")
     f"    <version>{manifest['version']}.0</version>\n    <uiversion>0.1.0.0</uiversion>\n</plugincontent>\n",
     encoding="utf-8",
 )
-rom = binary_path.parent / "ostirus/roms"
+rom = folder / "ostirus/roms"
 rom.mkdir(parents=True)
 (rom / "README.txt").write_text("Place your Virus TI firmware.bin in this directory.\n", encoding="utf-8")
+
+banks = folder / "ostirus/banks"
+banks.mkdir()
+(banks / "README.txt").write_text("The plug-in stores USER A-D slots here.\n", encoding="utf-8")
 
 parameters = args.output / "skin-parameters.json"
 layout = args.output / "skin-layout.json"

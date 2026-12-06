@@ -1,3 +1,4 @@
+#include "TkDataLayout.h"
 #include "mpc_plugin.h"
 #include "synthLib/plugin.h"
 #include "virusLib/device.h"
@@ -29,8 +30,8 @@ enum class Boot { loading, ready, missing, invalid, failed };
 mpc::PluginInfo makeInfo()
 {
     mpc::PluginInfo info;
-    info.name = "0-TK-OSTIRUS";
-    info.vendor = "sd88me";
+    info.name = "OSTIRUS";
+    info.vendor = "TK";
     info.uniqueId = MPC_FOURCC('O', 'T', 'S', 'n');
     info.version = 200;
     info.isInstrument = true;
@@ -336,7 +337,12 @@ private:
     {
         try
         {
-            auto path = mpc::pluginFolder() + "/VST/ostirus/roms/firmware.bin";
+            const std::filesystem::path folder = mpc::pluginFolder();
+            const auto primary = folder / "ostirus";
+            const auto legacy = folder / "VST" / "ostirus";
+            const bool migrated = tk_data::migrate(legacy, primary, ".migrated-vst-firmware",
+                                                   {{"roms/firmware.bin", "roms/firmware.bin"}});
+            const auto path = ((migrated ? primary : legacy) / "roms/firmware.bin").string();
             std::ifstream firmware(path, std::ios::binary | std::ios::ate);
             if (!firmware) { boot_.store(Boot::missing); return; }
             const auto size = firmware.tellg();

@@ -84,7 +84,7 @@ private:
     void setSilently(int id, int value);
 
     mpc::Plugin& plugin_;
-    fs::path dataRoot_;
+    fs::path transferRoot_, banksRoot_, favoritesRoot_;
     std::atomic<bool> stop_{false}, ready_{false}, refreshDisplay_{false};
     std::atomic<bool> selectionRequested_{false};
     std::atomic<bool> stagedReady_{false};

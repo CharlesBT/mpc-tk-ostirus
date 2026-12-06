@@ -1,16 +1,18 @@
-# 0-TK-OSTIRUS for Akai MPC
+# OSTIRUS for Akai MPC
 
-Repository: `mpc-tk-ostirus`. Choose **0-TK-OSTIRUS** in the MPC plugin browser after installing the matching package.
+Repository: `mpc-tk-ostirus`. Choose **OSTIRUS** in the MPC plugin browser after installing the matching package.
+
+To upgrade a manual SDK installation from sd88me - VST - 0-TK-OSTIRUS, back up that folder outside VST2 Plugins, install TK - VST - OSTIRUS, and copy the old firmware to `ostirus/roms/firmware.bin` in the new folder before restarting MPC. For an update of TK - VST - OSTIRUS, merge the new folder into the existing one. On first load the plugin copies firmware from `VST/ostirus/roms/` and USER banks and favorites from the volume’s `OsTirusData/`. Source files remain available for rollback.
 
 OsTIrus Snow is an MPC Plugin Builder SDK instrument for the One Gen 2. It runs Gearmulator's single-DSP Virus TI Snow in Single mode and exposes its main stereo output pair. Full Virus TI and TI2 support remains a later milestone. [OsTIrus](https://theusualsuspects.io/downloads/ostirus) · [Gearmulator](https://github.com/dsp56300/gearmulator)
 
 ## MPC instrument
 
-Place the SDK package folder `sd88me - VST - 0-TK-OSTIRUS` in the volume's `VST2 Plugins` directory, then put your `firmware.bin` in `VST/ostirus/roms/` inside that folder. Restart the MPC application and choose **0-TK-OSTIRUS** from External Plugins. The package contains a placeholder with the firmware path.
+Place the SDK package folder `TK - VST - OSTIRUS` in the volume's `VST2 Plugins` directory, then put your `firmware.bin` in `ostirus/roms/` inside that folder. Restart the MPC application and choose **OSTIRUS** from External Plugins. The package contains a placeholder with the firmware path.
 
 **PLAY** provides Bank, Program, Pan and Level. Choose **Factory** or **USER A–D** in Library. The MPC preset menu lists the names in the selected bank. To browse by category, set Category, turn Browse to the desired match, and choose Load Patch. The edited Single is stored inside the MPC project, so it travels with the project even if the original USER slot or imported file is unavailable.
 
-On **USER**, choose Store Bank and Store Slot. Use Name Position and Name Character to enter a name of up to ten characters. Set Patch Category 1 and 2, then use Arm Store followed by Confirm Store. Each of the four banks has 128 slots. The library lives under `OsTirusData` at the drive root, alongside `VST2 Plugins`.
+On **USER**, choose Store Bank and Store Slot. Use Name Position and Name Character to enter a name of up to ten characters. Set Patch Category 1 and 2, then use Arm Store followed by Confirm Store. Each of the four banks has 128 slots. The library lives under `ostirus/banks/` inside the plugin folder.
 
 For patch exchange, create `OsTirusImport` and `OsTirusExport` on your USB or SD media, or on the drive containing the plugin. In **FILES**, use Scan Imports, choose a file and use Load File. Export Patch writes the current edited Single as both `.syx` and `.mid`. Import applies the sound to the current edit buffer. Store it separately to keep a reusable USER patch. One compatible Single per file is supported.
 
@@ -18,7 +20,7 @@ The editor gives direct access to oscillator, voice, filter, envelope, modulatio
 
 Tap **PANIC** on **PLAY** or **PRESETS** to stop sounding notes and release sustain. The selected patch and its edits are retained, and you can play new notes immediately.
 
-Open **PRESETS** beside **FILES** for preset shortcuts. **RANDOM** loads a preset from the current bank and category and skips the current preset when another matches. **+FAV** adds the selected Factory or USER preset to **Favorites**. Select a favorite and tap **Load Fav** to recall it across banks. **-FAV** removes the currently loaded preset from the list. Favorites are saved in `OsTirusData/Favorites` on the same drive as the USER library. They refer to bank slots, so a favorite USER slot follows any new patch you save there.
+Open **PRESETS** beside **FILES** for preset shortcuts. **RANDOM** loads a preset from the current bank and category and skips the current preset when another matches. **+FAV** adds the selected Factory or USER preset to **Favorites**. Select a favorite and tap **Load Fav** to recall it across banks. **-FAV** removes the currently loaded preset from the list. Favorites are saved in `ostirus/Favorites/` inside the plugin folder. They refer to bank slots, so a favorite USER slot follows any new patch you save there.
 
 To recall favorites from the MPC pads, stop the transport and choose **Chromatic** in **Pad Perform**. Set pad 1 to **C0** and pad 2 to **C#0** using bank A and the octave controls as needed. On **PRESETS**, turn **Pad Favourites** or double-tap it to choose a range. The four ranges cover the first 64 entries in the **Favorites** list. Empty positions keep the current sound. Choose **OFF** to play those notes again. The mode returns to **OFF** when a project opens.
 
@@ -46,7 +48,7 @@ Keep firmware and private banks as local fixtures. Stage the firmware as `ostiru
 
 ## Native Snow probe
 
-Use the Gearmulator source snapshot at `70a8632284e8602c942336a83585394fd23d870e` with its recursively initialized submodules, a C++17 toolchain, CMake 3.18 or newer, and Python 3. From this directory, configure a Release build and build the probe:
+Use the Gearmulator source snapshot at `451e71abb1bd4c7edb35d7fc7d514456270c7218` with its recursively initialized submodules, a C++17 toolchain, CMake 3.18 or newer, and Python 3. From this directory, configure a Release build and build the probe:
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGEARMULATOR_ROOT=/path/to/gearmulator

@@ -6,6 +6,12 @@
 
 - Update to Gearmulator 2.2.30 and carry forward the Snow render queue, MIDI clock, latency reporting, and Audio Send bridge. [Local migration checks](docs/tests/2026-12-06-gearmulator-2.2.30.md)
 
+### MPC installation folder
+
+- Store firmware, USER banks and favorites under ostirus/ and recover the existing firmware and volume-level library. [Data upgrade checks](docs/tests/2026-12-06-tk-data-layout.md)
+
+- Use TK - VST - OSTIRUS for the SDK package. The MPC browser displays OSTIRUS by TK. The VST identifier stays the same.
+
 ### Plugin name
 
 - Set the MPC browser name to `0-TK-OSTIRUS` in the `mpc-tk-ostirus` copy. [Name and package metadata checks](docs/tests/2026-12-06-tk-plugin-name.md)

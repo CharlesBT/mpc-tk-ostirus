@@ -277,7 +277,7 @@ fs::path transferFolder(const fs::path& root, const char* folder)
 fs::path userSlot(const fs::path& root, int bank, int slot)
 {
     if (bank < 1 || bank > userBanks || slot < 0 || slot >= programs) return {};
-    return root / "OsTirusData" / (std::string("USER ") + char('A' + bank - 1)) /
+    return root / (std::string("USER ") + char('A' + bank - 1)) /
            (std::to_string(slot + 1) + ".syx");
 }
 

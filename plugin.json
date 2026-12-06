@@ -1,6 +1,6 @@
 {
-  "name": "0-TK-OSTIRUS",
-  "manufacturer": "sd88me",
+  "name": "OSTIRUS",
+  "manufacturer": "TK",
   "version": "0.2.0",
   "kind": "instrument",
   "uid": "OTSn",
@@ -8,7 +8,7 @@
   "numOutputs": 2,
   "category": "Synth",
   "file64": "VST/ostirus-arm64.so",
-  "description": "Access Virus TI Snow in Single mode. Place your firmware.bin in VST/ostirus/roms/.",
+  "description": "Access Virus TI Snow in Single mode. Place your firmware.bin in ostirus/roms/.",
   "license": "GPL-3.0-only",
   "url": "https://github.com/CharlesBT/mpc-tk-ostirus"
 }

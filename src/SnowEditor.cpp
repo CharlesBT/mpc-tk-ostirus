@@ -1,4 +1,5 @@
 #include "SnowEditor.h"
+#include "TkDataLayout.h"
 #include "pryonix/main_data.h"
 #include "synthLib/plugin.h"
 #include "virusLib/romfile.h"
@@ -83,8 +84,17 @@ void Editor::start(fs::path directory)
 {
     // Release packages live inside 'VST2 Plugins'. Native fixtures use their own directory.
     const auto parent = directory.parent_path();
-    dataRoot_ = parent.filename() == "VST2 Plugins" ? parent.parent_path() : std::move(directory);
-    files_ = std::thread([this] { ioLoop(); });
+    transferRoot_ = parent.filename() == "VST2 Plugins" ? parent.parent_path() : directory;
+    files_ = std::thread([this, directory = std::move(directory)] {
+        const auto primary = directory / "ostirus";
+        const auto legacy = transferRoot_ / "OsTirusData";
+        const bool migrated = tk_data::migrate(legacy, primary, ".migrated-user-library",
+            {{"USER A", "banks/USER A"}, {"USER B", "banks/USER B"},
+             {"USER C", "banks/USER C"}, {"USER D", "banks/USER D"}, {"Favorites", "Favorites"}});
+        banksRoot_ = migrated ? primary / "banks" : legacy;
+        favoritesRoot_ = (migrated ? primary : legacy) / "Favorites";
+        ioLoop();
+    });
 }
 
 void Editor::catalog(const virusLib::ROMFile& rom)
@@ -478,7 +488,7 @@ void Editor::refreshFavorites()
 {
     std::vector<int> entries;
     std::error_code error;
-    const auto folder = dataRoot_ / "OsTirusData" / "Favorites";
+    const auto& folder = favoritesRoot_;
     for (fs::directory_iterator item(folder, error), end; !error && item != end; item.increment(error))
     {
         if (item->path().extension() != ".fav") continue;
@@ -512,7 +522,7 @@ void Editor::changeFavorite(bool add)
             return;
         }
     }
-    const auto folder = dataRoot_ / "OsTirusData" / "Favorites";
+    const auto& folder = favoritesRoot_;
     const auto path = folder / (std::to_string(key) + ".fav");
     std::error_code error;
     if (add)
@@ -589,7 +599,7 @@ void Editor::runAction(int id)
     }
     if (id == scanFiles)
     {
-        const auto folder = transferFolder(dataRoot_, "OsTirusImport");
+        const auto folder = transferFolder(transferRoot_, "OsTirusImport");
         auto files = importFiles(folder);
         const bool empty = files.empty();
         {
@@ -630,7 +640,7 @@ void Editor::runAction(int id)
     if (id == exportPatch)
     {
         const auto patch = capture(true);
-        const auto folder = transferFolder(dataRoot_, "OsTirusExport");
+        const auto folder = transferFolder(transferRoot_, "OsTirusExport");
         const auto success = patch && writePatchPair(folder, plugin_.getInt(program) - 1, *patch);
         status(success ? "Patch exported" : folder.empty() ? "No export folder" : "Export failed");
         return;
@@ -657,7 +667,7 @@ void Editor::runAction(int id)
         auto patch = capture(true);
         if (!patch) { status("No active patch"); return; }
         if (rename) setName(*patch, label);
-        const auto path = userSlot(dataRoot_, targetBank, targetSlot);
+        const auto path = userSlot(banksRoot_, targetBank, targetSlot);
         std::error_code error;
         fs::create_directories(path.parent_path(), error);
         const auto dump = makeDump(*patch);
@@ -696,7 +706,7 @@ void Editor::ioLoop()
         std::array<UserBank, userBanks> library;
         for (int bankIndex = 0; bankIndex < userBanks; ++bankIndex)
             for (int slot = 0; slot < programs && !stop_.load(); ++slot)
-                library[bankIndex][slot] = readFile(userSlot(dataRoot_, bankIndex + 1, slot));
+                library[bankIndex][slot] = readFile(userSlot(banksRoot_, bankIndex + 1, slot));
         {
             std::lock_guard lock(data_);
             user_ = std::move(library);
