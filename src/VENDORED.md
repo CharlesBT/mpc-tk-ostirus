@@ -1,0 +1,7 @@
+# Source provenance
+
+- Gearmulator 2.2.28 is built from commit `70a8632284e8602c942336a83585394fd23d870e`, with DSP56300 `8b731966f9792789adc39fe180a8cf68508f816a` and AsmJit `3577608cab0bc509f856ebf6e41b2f9d9f71acc4`. The CMake project uses their source checkout and the `virusLib` Snow device directly. [Gearmulator](https://github.com/dsp56300/gearmulator)
+- The vendored MPC Plugin Builder SDK 1.1 subset matches the SDK tree `300a30c4db78faab26b3ab02651ac7f62f211668` in Osirus commit `6e75a6554178fc34596c9d0ef3f6a347127ee6f4`. The SDK subtree retains its MIT license. The SDK creates the VST effect and handles audio callbacks and state framing. The instrument dispatcher adds the named preset menu.
+- The Audio Send receiver, its bridge ABI and the Soft Knob destination table in `src/pryonix` are from Pryonix's OsTirusMPC 1.1 source archive (SHA-256 `729457f3cf48e71c17c73bf57dd6ffff7cf6f050eedfbe72241b5742a43f5fa5`). The archive includes the applicable GPL-3.0 and ABI license texts, copied alongside these sources. The Snow editor uses its own MPC layout and the Gearmulator SMF reader. [Pryonix sources](https://github.com/dnkkit/OsTirusMPC/tree/0363a163c29ac993c3835b8c6bbd0967fc7e9cc4)
+- `skins/panic-red.png` is the lit PANIC face from the GPL-3.0 JE-8086 MPC skin (`skins/key_110x44_on_PANIC_nl_r.png`, SHA-256 `3abe8cbf1355a7fadb46f0f06b77236dcd1e4c3d9e3d00d679bd618591a375d1`).
+- The lit RANDOM, +FAV and -FAV PNGs in `skins/` were rendered with the same JE-8086 `tools/make_je_skin.py` key renderer and dimensions as PANIC.

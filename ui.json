@@ -1,0 +1,38 @@
+{
+  "pages": [
+    {"name": "PLAY", "controls": ["Bank", "Program", "Pan", "Level", "Library", "Category", "Browse", "Load Patch", "Soft Knob 1", "Soft Knob 2", "Soft Knob 3", "Patch Name", "Output L", "Output R", "Output Clip", "PANIC"]},
+    {"name": "USER", "controls": ["Store Bank", "Store Slot", "Name Position", "Name Character", "Patch Name", "Patch Category 1", "Patch Category 2", "Arm Store", "Confirm Store", "Status"]},
+    {"name": "FILES"},
+    {"name": "OSC"},
+    {"name": "VOICE"},
+    {"name": "FILTER"},
+    {"name": "ENV"},
+    {"name": "ENV 3/4"},
+    {"name": "LFO"},
+    {"name": "MATRIX"},
+    {"name": "MATRIX 2"},
+    {"name": "MATRIX 3"},
+    {"name": "COLOR"},
+    {"name": "MOD FX"},
+    {"name": "SPACE"},
+    {"name": "ARP"},
+    {"name": "CONTROL"},
+    {"name": "INPUT", "controls": ["Audio Send", "Direct Sound", "Input Mode", "Input Select", "Atomizer", "Firmware", "Input L", "Input R", "Output L", "Output R", "Output Clip"]},
+    {"name": "PRESETS", "controls": ["Bank", "Program", "Library", "Category", "Browse", "Load Patch", "RANDOM", "Patch Name", "Favorites", "Load Fav", "+FAV", "-FAV", "Status", "PANIC", "Pad Favourites"]}
+  ],
+  "functionKeys": [
+    ["PLAY", "USER", "FILES", "PRESETS"],
+    ["OSC", "VOICE"],
+    ["FILTER", "ENV", "ENV 3/4"],
+    ["LFO", "MATRIX", "MATRIX 2", "MATRIX 3"],
+    ["COLOR", "MOD FX", "SPACE", "INPUT"],
+    ["ARP", "CONTROL"]
+  ],
+  "programQLinks": [
+    "Cutoff 1", "Resonance 1", "Amp Attack", "Amp Release",
+    "Osc Balance", "Delay Send", "Reverb Send", "Soft Knob 1",
+    "Cutoff 2", "Resonance 2", "Filter Attack", "Filter Release",
+    "Pan", "Level", "Soft Knob 2", "Soft Knob 3"
+  ],
+  "style": {"accent": "ff36b8c2"}
+}
