@@ -1,4 +1,4 @@
-# Gearmulator 2.2.28 uses MSVC structured exceptions for its legacy debugger
+# DSP56300 uses MSVC structured exceptions for its legacy debugger
 # thread-name notification. Skip that notification in the build copy and keep
 # the native SetThreadDescription path together with all scheduling code.
 get_target_property(base_source dsp56kBase SOURCE_DIR)

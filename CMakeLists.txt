@@ -11,12 +11,17 @@ set(ASMJIT_NO_INSTALL ON)
 option(DSP56K_FORCE_INTERPRETER "Run the functional probe with the DSP interpreter" ON)
 option(OSTIRUS_MPC_PLUGIN "Build the MPC SDK instrument and host simulator" OFF)
 
-set(GEARMULATOR_ROOT "" CACHE PATH "Gearmulator 2.2.28 checkout with its submodules")
+set(GEARMULATOR_ROOT "" CACHE PATH "Gearmulator 2.2.30 checkout with its submodules")
 set(gm "${GEARMULATOR_ROOT}/source")
 set(dsp "${gm}/cpu/dsp56300/source")
-if(NOT EXISTS "${gm}/axel/virusLib/CMakeLists.txt" OR
+if(NOT GEARMULATOR_ROOT OR NOT EXISTS "${gm}/axel/virusLib/CMakeLists.txt" OR
    NOT EXISTS "${dsp}/asmjit/CMakeLists.txt")
-  message(FATAL_ERROR "Set GEARMULATOR_ROOT to a Gearmulator 2.2.28 checkout with DSP56300 and AsmJit initialized.")
+  message(FATAL_ERROR "Set GEARMULATOR_ROOT to the Gearmulator 2.2.30 checkout with DSP56300 and AsmJit initialized. See src/VENDORED.md.")
+endif()
+file(STRINGS "${GEARMULATOR_ROOT}/CMakeLists.txt" gearmulator_version
+  REGEX "^project\\(gearmulator VERSION [0-9.]+\\)")
+if(NOT gearmulator_version STREQUAL "project(gearmulator VERSION 2.2.30)")
+  message(FATAL_ERROR "GEARMULATOR_ROOT must point to Gearmulator 2.2.30. See src/VENDORED.md.")
 endif()
 
 add_subdirectory("${dsp}/asmjit" asmjit EXCLUDE_FROM_ALL)
